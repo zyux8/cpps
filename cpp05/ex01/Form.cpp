@@ -61,7 +61,7 @@ const char* Form::FormAlreadySigned::what() const throw() {
 }
 
 std::ostream &operator <<(std::ostream &os, const Form &i) {
-    os << i.getName() << ", form grade to sign " << i.getGradeSign() << ", grade to execute " << i.getGradeExec() << " and form is signed: " << i.getSigned() << ".";
+    os << i.getName() << ", form grade to sign " << i.getGradeSign() << ", grade to execute " << i.getGradeExec() << " and form is signed: " << (i.getSigned() ? "yes" : "no") << ".";
     return os;
 }
 

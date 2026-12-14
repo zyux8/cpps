@@ -1,42 +1,39 @@
 #include "Bureaucrat.hpp"
+#include "Form.hpp"
 
 int main() {
-    Bureaucrat* Brr1 = NULL;
-    Bureaucrat* Brr2 = NULL;
-    Bureaucrat* Brr3 = NULL;
-    try {
+	std::cout << "=== invalid forms ===" << std::endl;
+	try {
+		Form tooHigh("TooHigh", 0, 50);
+	} catch (std::exception &e) {
+		std::cout << "Error: " << e.what() << std::endl;
+	}
+	try {
+		Form tooLow("TooLow", 50, 151);
+	} catch (std::exception &e) {
+		std::cout << "Error: " << e.what() << std::endl;
+	}
 
-        Brr1 = new Bureaucrat("bob", 4);
-        std::cout << *Brr1 << std::endl;
+	std::cout << "\n=== signing ===" << std::endl;
+	Bureaucrat boss("Boss", 1);
+	Bureaucrat clerk("Clerk", 100);
+	Form tax("TaxForm", 50, 25);
 
-        Brr2 = new Bureaucrat("beb", 80);
-        std::cout << *Brr2 << std::endl;
-        Brr2->decGrade();
-        std::cout << *Brr2 << std::endl;
+	std::cout << tax << std::endl;
 
-		// Brr3 = new Bureaucrat("bab", 200);
-		// std::cout << *Brr3 << std::endl;
+	clerk.signForm(tax); // grade 100 is too low for 50
+	std::cout << tax << std::endl;
 
-        Brr1->incGrade();
-        std::cout << *Brr1 << std::endl;
-		Brr1->incGrade();
-        std::cout << *Brr1 << std::endl;
-		Brr1->incGrade();
-        std::cout << *Brr1 << std::endl;
-		// Brr1->incGrade();
-        // std::cout << *Brr1 << std::endl;
-		// Brr1->incGrade();
-        // std::cout << *Brr1 << std::endl;
-		// Brr1->incGrade();
-        // std::cout << *Brr1 << std::endl;
+	boss.signForm(tax);  // grade 1 is high enough
+	std::cout << tax << std::endl;
 
-    } catch (std::exception &e) {
-        std::cerr << "Error: " << e.what() << std::endl;
-    }
+	boss.signForm(tax);  // already signed
 
-    delete Brr1;
-    delete Brr2;
-	delete Brr3;
+	std::cout << "\n=== exactly the needed grade ===" << std::endl;
+	Bureaucrat middle("Middle", 50);
+	Form visa("Visa", 50, 50);
+	middle.signForm(visa);
+	std::cout << visa << std::endl;
 
-    return 0;
+	return 0;
 }

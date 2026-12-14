@@ -66,7 +66,7 @@ const char* AForm::UnsignedFormException::what() const throw() {
 }
 
 std::ostream &operator <<(std::ostream &os, const AForm &i) {
-    os << i.getName() << ", form grade to sign " << i.getGradeSign() << ", grade to execute " << i.getGradeExec() << " and form is signed: " << i.getSigned() << ".";
+    os << i.getName() << ", form grade to sign " << i.getGradeSign() << ", grade to execute " << i.getGradeExec() << " and form is signed: " << (i.getSigned() ? "yes" : "no") << ".";
     return os;
 }
 

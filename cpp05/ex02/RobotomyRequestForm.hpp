@@ -8,7 +8,7 @@ class RobotomyRequestForm : public AForm {
 		void robotomize() const;
 	public:
 		RobotomyRequestForm();
-		RobotomyRequestForm(std::string& target);
+		RobotomyRequestForm(const std::string& target);
 		RobotomyRequestForm(const RobotomyRequestForm& other);
 		RobotomyRequestForm& operator=(const RobotomyRequestForm& other);
 		virtual ~RobotomyRequestForm();

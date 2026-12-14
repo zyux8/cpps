@@ -5,6 +5,8 @@
 # include <exception>
 # include <string>
 
+class Form;
+
 class Bureaucrat {
 	private:
 		const std::string _name;
@@ -20,6 +22,7 @@ class Bureaucrat {
 		void setGrade(int grade);
 		void incGrade();
 		void decGrade();
+		void signForm(Form &form);
 		class GradeTooHighException : public std::exception {
             public:
                 virtual const char* what() const throw();

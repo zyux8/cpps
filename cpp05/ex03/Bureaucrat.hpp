@@ -23,6 +23,7 @@ class Bureaucrat {
 		void setGrade(int grade);
 		void incGrade();
 		void decGrade();
+		void signForm(AForm &form);
 		void executeForm(AForm const& executor) const;
 		class GradeTooHighException : public std::exception {
             public:
