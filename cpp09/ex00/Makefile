@@ -47,7 +47,7 @@ fclean: clean
 re: fclean all
 
 gitpush:
-	cd ..; \
+	cd ../..; \
 	git add .; \
 	git status; \
 	echo "$(ORANGE)		- Enter commit message:$(NONE)"; \
