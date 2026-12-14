@@ -2,45 +2,51 @@
 #include "ShrubberyCreationForm.hpp"
 #include "RobotomyRequestForm.hpp"
 #include "PresidentialPardonForm.hpp"
+#include <cstdlib>
+#include <ctime>
 
 int main() {
+    // so the robotomy is really 50% success / 50% failure
+    std::srand(std::time(NULL));
+
     Bureaucrat boss("Boss", 1);
     Bureaucrat clerk("Clerk", 150);
     Bureaucrat gardener("Gardener", 137);
     Bureaucrat robotExec("RobotExec", 45);
-    Bureaucrat president("President", 5);
 
-    std::string shrubTarget = "garden";
-    std::string robotTarget = "Bender";
-    std::string pardonTarget = "Zoidberg";
-
-    ShrubberyCreationForm shrub(shrubTarget);
-    RobotomyRequestForm robot(robotTarget);
-    PresidentialPardonForm pardon(pardonTarget);
+    ShrubberyCreationForm shrub("garden");
+    RobotomyRequestForm robot("Bender");
+    PresidentialPardonForm pardon("Zoidberg");
 
     std::cout << "=== Unsigned forms cannot execute ===" << std::endl;
-    clerk.executeForm(shrub);
-    clerk.executeForm(robot);
-    clerk.executeForm(pardon);
+    boss.executeForm(shrub);
+    boss.executeForm(robot);
+    boss.executeForm(pardon);
 
-    std::cout << "\n=== Sign valid forms ===" << std::endl;
-    shrub.beSigned(boss);
-    robot.beSigned(boss);
-    pardon.beSigned(boss);
+    std::cout << "\n=== Grade too low to sign ===" << std::endl;
+    clerk.signForm(shrub);
+    clerk.signForm(robot);
+    clerk.signForm(pardon);
 
+    std::cout << "\n=== Sign the forms ===" << std::endl;
+    boss.signForm(shrub);
+    boss.signForm(robot);
+    boss.signForm(pardon);
     std::cout << shrub << std::endl;
     std::cout << robot << std::endl;
     std::cout << pardon << std::endl;
 
-    std::cout << "\n=== Valid execution ===" << std::endl;
-    gardener.executeForm(shrub);
-    robotExec.executeForm(robot);
-    president.executeForm(pardon);
-
-    std::cout << "\n=== Invalid execution attempts ===" << std::endl;
+    std::cout << "\n=== Grade too low to execute ===" << std::endl;
     clerk.executeForm(shrub);
-    clerk.executeForm(robot);
-    clerk.executeForm(pardon);
+    gardener.executeForm(robot);
+    robotExec.executeForm(pardon);
+
+    std::cout << "\n=== Valid execution ===" << std::endl;
+    gardener.executeForm(shrub);  // creates the file garden_shrubbery
+    robotExec.executeForm(robot);
+    robotExec.executeForm(robot); // again, to see the 50%
+    robotExec.executeForm(robot);
+    boss.executeForm(pardon);
 
     return 0;
 }

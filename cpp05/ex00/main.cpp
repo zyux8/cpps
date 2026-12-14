@@ -1,42 +1,58 @@
 #include "Bureaucrat.hpp"
 
 int main() {
-    Bureaucrat* Brr1 = NULL;
-    Bureaucrat* Brr2 = NULL;
-    Bureaucrat* Brr3 = NULL;
-    try {
+	std::cout << "=== valid bureaucrat ===" << std::endl;
+	try {
+		Bureaucrat bob("Bob", 3);
+		std::cout << bob << std::endl;
+		bob.incGrade(); // 3 -> 2
+		std::cout << bob << std::endl;
+		bob.decGrade(); // 2 -> 3
+		std::cout << bob << std::endl;
+	} catch (std::exception &e) {
+		std::cout << "Error: " << e.what() << std::endl;
+	}
 
-        Brr1 = new Bureaucrat("bob", 4);
-        std::cout << *Brr1 << std::endl;
+	std::cout << "\n=== grade 0 at construction (too high) ===" << std::endl;
+	try {
+		Bureaucrat tooHigh("TooHigh", 0);
+		std::cout << tooHigh << std::endl; // never printed
+	} catch (std::exception &e) {
+		std::cout << "Error: " << e.what() << std::endl;
+	}
 
-        Brr2 = new Bureaucrat("beb", 80);
-        std::cout << *Brr2 << std::endl;
-        Brr2->decGrade();
-        std::cout << *Brr2 << std::endl;
+	std::cout << "\n=== grade 151 at construction (too low) ===" << std::endl;
+	try {
+		Bureaucrat tooLow("TooLow", 151);
+		std::cout << tooLow << std::endl; // never printed
+	} catch (std::exception &e) {
+		std::cout << "Error: " << e.what() << std::endl;
+	}
 
-		// Brr3 = new Bureaucrat("bab", 200);
-		// std::cout << *Brr3 << std::endl;
+	std::cout << "\n=== increment a grade 1 ===" << std::endl;
+	try {
+		Bureaucrat boss("Boss", 1);
+		std::cout << boss << std::endl;
+		boss.incGrade();
+		std::cout << boss << std::endl; // never printed
+	} catch (std::exception &e) {
+		std::cout << "Error: " << e.what() << std::endl;
+	}
 
-        Brr1->incGrade();
-        std::cout << *Brr1 << std::endl;
-		Brr1->incGrade();
-        std::cout << *Brr1 << std::endl;
-		Brr1->incGrade();
-        std::cout << *Brr1 << std::endl;
-		// Brr1->incGrade();
-        // std::cout << *Brr1 << std::endl;
-		// Brr1->incGrade();
-        // std::cout << *Brr1 << std::endl;
-		// Brr1->incGrade();
-        // std::cout << *Brr1 << std::endl;
+	std::cout << "\n=== decrement a grade 150 ===" << std::endl;
+	try {
+		Bureaucrat intern("Intern", 150);
+		std::cout << intern << std::endl;
+		intern.decGrade();
+		std::cout << intern << std::endl; // never printed
+	} catch (std::exception &e) {
+		std::cout << "Error: " << e.what() << std::endl;
+	}
 
-    } catch (std::exception &e) {
-        std::cerr << "Error: " << e.what() << std::endl;
-    }
+	std::cout << "\n=== copy ===" << std::endl;
+	Bureaucrat original("Original", 42);
+	Bureaucrat copy(original);
+	std::cout << copy << std::endl;
 
-    delete Brr1;
-    delete Brr2;
-	delete Brr3;
-
-    return 0;
+	return 0;
 }

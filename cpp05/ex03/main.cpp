@@ -1,60 +1,43 @@
 #include "Bureaucrat.hpp"
 #include "Intern.hpp"
-#include "ShrubberyCreationForm.hpp"
-#include "RobotomyRequestForm.hpp"
-#include "PresidentialPardonForm.hpp"
+#include <cstdlib>
+#include <ctime>
 
 int main() {
+    std::srand(std::time(NULL));
+
     Intern someRandomIntern;
-    AForm* rrf = NULL;
-
-    try {
-        rrf = someRandomIntern.makeForm("robotomy request", "Bender");
-    } catch (std::exception &e) {
-        std::cerr << e.what() << std::endl;
-    }
-
-    if (rrf) {
-        delete rrf;
-    }
-
     Bureaucrat boss("Boss", 1);
-    Bureaucrat clerk("Clerk", 150);
-    Bureaucrat gardener("Gardener", 137);
-    Bureaucrat robotExec("RobotExec", 45);
-    Bureaucrat president("President", 5);
 
-    std::string shrubTarget = "garden";
-    std::string robotTarget = "Bender";
-    std::string pardonTarget = "Zoidberg";
+    std::cout << "=== The intern makes the forms ===" << std::endl;
+    AForm* shrub = someRandomIntern.makeForm("shrubbery creation", "home");
+    AForm* robot = someRandomIntern.makeForm("robotomy request", "Bender");
+    AForm* pardon = someRandomIntern.makeForm("presidential pardon", "Arthur Dent");
+    AForm* wrong = someRandomIntern.makeForm("coffee request", "Boss");
 
-    ShrubberyCreationForm shrub(shrubTarget);
-    RobotomyRequestForm robot(robotTarget);
-    PresidentialPardonForm pardon(pardonTarget);
+    if (wrong == NULL)
+        std::cout << "wrong is NULL" << std::endl;
 
-    std::cout << "=== Unsigned forms cannot execute ===" << std::endl;
-    clerk.executeForm(shrub);
-    clerk.executeForm(robot);
-    clerk.executeForm(pardon);
+    std::cout << "\n=== The boss signs and executes them ===" << std::endl;
+    if (shrub != NULL) {
+        std::cout << *shrub << std::endl;
+        boss.signForm(*shrub);
+        boss.executeForm(*shrub); // creates the file home_shrubbery
+    }
+    if (robot != NULL) {
+        std::cout << *robot << std::endl;
+        boss.signForm(*robot);
+        boss.executeForm(*robot);
+    }
+    if (pardon != NULL) {
+        std::cout << *pardon << std::endl;
+        boss.signForm(*pardon);
+        boss.executeForm(*pardon);
+    }
 
-    std::cout << "\n=== Sign valid forms ===" << std::endl;
-    shrub.beSigned(boss);
-    robot.beSigned(boss);
-    pardon.beSigned(boss);
-
-    std::cout << shrub << std::endl;
-    std::cout << robot << std::endl;
-    std::cout << pardon << std::endl;
-
-    std::cout << "\n=== Valid execution ===" << std::endl;
-    gardener.executeForm(shrub);
-    robotExec.executeForm(robot);
-    president.executeForm(pardon);
-
-    std::cout << "\n=== Invalid execution attempts ===" << std::endl;
-    clerk.executeForm(shrub);
-    clerk.executeForm(robot);
-    clerk.executeForm(pardon);
-
+    // makeForm used new, so we have to delete
+    delete shrub;
+    delete robot;
+    delete pardon;
     return 0;
 }

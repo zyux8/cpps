@@ -1,7 +1,7 @@
 #include "Bureaucrat.hpp"
+#include "Form.hpp"
 
-Bureaucrat::Bureaucrat() {
-	
+Bureaucrat::Bureaucrat() : _name("default"), _grade(150) {
 }
 
 Bureaucrat::Bureaucrat(std::string name, int grade) : _name(name){
@@ -46,16 +46,25 @@ void Bureaucrat::setGrade(int grade) {
 
 void Bureaucrat::incGrade() {
 	if (_grade - 1 < 1)
-		throw Bureaucrat::GradeTooLowException();
+		throw Bureaucrat::GradeTooHighException();
 	else
 		_grade--;
 }
 
 void Bureaucrat::decGrade() {
 	if (_grade + 1 > 150)
-		throw Bureaucrat::GradeTooHighException();
+		throw Bureaucrat::GradeTooLowException();
 	else
 		_grade++;
+}
+
+void Bureaucrat::signForm(Form &form) {
+	try {
+		form.beSigned(*this);
+		std::cout << _name << " signed " << form.getName() << std::endl;
+	} catch (std::exception &e) {
+		std::cout << _name << " couldn't sign " << form.getName() << " because " << e.what() << "." << std::endl;
+	}
 }
 
 const char* Bureaucrat::GradeTooHighException::what() const throw() {

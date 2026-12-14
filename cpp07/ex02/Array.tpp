@@ -1,4 +1,5 @@
 #include <iostream>
+#include <exception>
 
 template <typename T>
 Array<T>::Array() {
@@ -7,11 +8,13 @@ Array<T>::Array() {
 	std::cout << "Default constructor called" << std::endl;
 }
 
+// the () after new T[n] sets every element to its default value
+// (0 for numbers, "" for strings) instead of leaving garbage
 template <typename T>
 Array<T>::Array(unsigned int n) {
-	_data = new T[n];
+	_data = new T[n]();
 	_size = n;
-	std::cout << "Modified constructor called" << std::endl;
+	std::cout << "Size constructor called" << std::endl;
 }
 
 template <typename T>
@@ -26,14 +29,16 @@ Array<T>::Array(const Array& other) {
 template <typename T>
 Array<T>& Array<T>::operator=(const Array& other) {
 	if (this != &other) {
-		// _data = other._data;
+		// free our old memory first, otherwise it leaks
+		delete[] _data;
+		// then make our own copy (not the same pointer!)
 		_data = new T[other._size];
 		for (unsigned int x = 0; x < other._size; x++)
 			_data[x] = other._data[x];
 		_size = other._size;
-		// *this = other;
 	}
 	std::cout << "Copy assignment operator called" << std::endl;
+	return *this;
 }
 
 template <typename T>
@@ -44,9 +49,16 @@ Array<T>::~Array() {
 
 template <typename T>
 T& Array<T>::operator[](unsigned int i) {
-	if (i >= _size) {
+	if (i >= _size)
 		throw std::exception();
-	}
+	return _data[i];
+}
+
+// same as above, but for a const Array (we can only read)
+template <typename T>
+const T& Array<T>::operator[](unsigned int i) const {
+	if (i >= _size)
+		throw std::exception();
 	return _data[i];
 }
 
