@@ -13,10 +13,10 @@ class Array {
 	    Array& operator=(const Array& other);
 	    ~Array();
 	    T&              operator[](unsigned int i);
+	    const T&        operator[](unsigned int i) const;
 	    unsigned int    size() const;
 };
 
 # include "Array.tpp"
-# include <cmath>
 
 #endif
