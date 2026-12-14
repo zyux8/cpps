@@ -1,24 +1,20 @@
-#pragma once
+#ifndef SCALARCONVERTER_HPP
+# define SCALARCONVERTER_HPP
 
-# include <iostream>
 # include <string>
-# include <cstdlib>
-# include <limits>
-# include <cmath>
-# include <cctype>
 
+// The subject says: only ONE static method "convert", and nobody can
+// create a ScalarConverter. So everything else is private, and the helper
+// functions are in ScalarConverter.cpp (not in the class).
 class ScalarConverter {
 	private:
 		ScalarConverter();
-		ScalarConverter(const ScalarConverter& other);
-		ScalarConverter& operator=(const ScalarConverter& other);
+		ScalarConverter(const ScalarConverter &other);
+		ScalarConverter &operator=(const ScalarConverter &other);
 		~ScalarConverter();
-		static void printChar(double nbr);
-		static void printInt(double nbr);
-		static void printFloat(double nbr);
-		static void printDouble(double nbr);
-		static void printError();
-		static void findError(const std::string& literal);
+
 	public:
-		static void convert(const std::string& literal);
+		static void	convert(const std::string &literal);
 };
+
+#endif

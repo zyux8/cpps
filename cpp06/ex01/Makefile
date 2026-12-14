@@ -10,11 +10,11 @@
 #                                                                              #
 # **************************************************************************** #
 
-NAME = Serialization
+NAME = serializer
 CXX = c++
 CXXFLAGS = -Wall -Wextra -Werror -std=c++98
 RM = rm -rf
-SRC = main.cpp Serialization.cpp
+SRC = main.cpp Serializer.cpp
 OBJS = $(SRC:.cpp=.o)
 
 # Color definitions for terminal output
